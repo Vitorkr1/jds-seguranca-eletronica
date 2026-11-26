@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { PointerEvent as ReactPointerEvent, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import {
   Camera, Check, ChevronDown, ChevronLeft, ChevronRight,
   Fingerprint, House, MapPin, Menu, MessageCircle, Play,
@@ -7,9 +7,11 @@ import {
   Smartphone, Sparkles, Wrench, X, Zap,
 } from 'lucide-react';
 import { company, quoteUrl, whatsappUrl } from './config';
+import HeroCamera from './components/HeroCamera';
 
 const navigation = [
   { id: 'solucoes', label: 'Soluções' },
+  { id: 'totem', label: 'Totem JDS' },
   { id: 'diferenciais', label: 'Por que a JDS' },
   { id: 'projetos', label: 'Na prática' },
   { id: 'sobre', label: 'Sobre nós' },
@@ -183,41 +185,20 @@ function Header() {
 }
 
 function Hero() {
-  const tiltVisual = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const horizontal = (event.clientX - bounds.left) / bounds.width - .5;
-    const vertical = (event.clientY - bounds.top) / bounds.height - .5;
-    event.currentTarget.style.setProperty('--tilt-horizontal', `${horizontal * 7}deg`);
-    event.currentTarget.style.setProperty('--tilt-vertical', `${vertical * -5}deg`);
-  };
-  const resetVisual = (event: ReactPointerEvent<HTMLDivElement>) => {
-    event.currentTarget.style.setProperty('--tilt-horizontal', '0deg');
-    event.currentTarget.style.setProperty('--tilt-vertical', '0deg');
-  };
   return <section id="inicio" className="hero" aria-labelledby="hero-title">
     <div className="hero-grid" aria-hidden="true" />
-    <div className="hero-orbit" aria-hidden="true" />
     <div className="container hero-inner">
       <div className="hero-copy">
         <div className="hero-label"><ShieldCheck size={16} /> Segurança eletrônica em Pernambuco</div>
-        <h1 id="hero-title">A vida acontece.<br />A gente ajuda<br />a <span>proteger.</span></h1>
-        <p>Cuidado com o que é seu. Tecnologia para o que vem pela frente. Soluções em segurança para sua casa, seu negócio e sua tranquilidade.</p>
+        <h1 id="hero-title">Seu mundo.<br /><span>Mais protegido.</span></h1>
+        <p>Tecnologia para acompanhar a sua rotina.<br />Pessoas para cuidar do que é importante.</p>
         <div className="hero-actions"><QuoteLink className="button-red" /><a href="#solucoes" className="button button-glass">Explorar soluções</a></div>
+        <div className="hero-solution-links" aria-label="Explore as soluções"><a href="#solucoes">Câmeras e CFTV</a><a href="#solucoes">Controle de acesso</a><a href="#totem">Totem JDS</a></div>
         <div className="hero-location"><MapPin size={16} /><span>Recife, Ipojuca e Região Metropolitana</span></div>
       </div>
-      <div className="hero-visual" onPointerMove={tiltVisual} onPointerLeave={resetVisual}>
-        <div className="visual-topline"><span>PROTEÇÃO QUE SE CONECTA À SUA VIDA</span><ScanLine size={18} /></div>
-        <div className="camera-frame">
-          <img src="/images/camera.webp" alt="Câmera de segurança Intelbras, um dos equipamentos apresentados pela JDS" width="700" height="478" fetchPriority="high" />
-          <div className="camera-shade" />
-          <div className="visual-chip glass"><Camera size={20} /><span>Um novo olhar.<br /><strong>Mais possibilidades.</strong></span></div>
-        </div>
-        <div className="hero-glass-card glass"><div className="shield-medallion"><ShieldCheck size={26} /></div><div><span>TECNOLOGIA COM PROPÓSITO</span><p>O que importa merece cuidado.</p></div></div>
-        <div className="visual-bottomline"><span>CÂMERAS · ACESSO · AUTOMAÇÃO</span><span>JDS / PE</span></div>
-      </div>
+      <HeroCamera />
     </div>
-    <div className="hero-bottom container"><span>Seu espaço. Sua rotina. A solução certa.</span><a href="#solucoes">Conheça a JDS <ChevronDown size={16} /></a></div>
+    <div className="hero-bottom container"><span>Seu espaço merece um projeto pensado para ele.</span><a href="#solucoes">Descubra as possibilidades <ChevronDown size={16} /></a></div>
   </section>;
 }
 
@@ -235,10 +216,13 @@ function Services() {
     <div className="container">
       <div className="section-heading" data-reveal><div><Eyebrow>Nossas soluções</Eyebrow><h2 id="services-title">Cada espaço tem um jeito.<br /><span>A proteção também.</span></h2></div><p>Da primeira câmera ao controle de acesso.<br />Encontre as possibilidades para o seu imóvel.</p></div>
       <div className="service-grid">
-        {services.map(({ title, icon: Icon, category, text, detail, subject }) => <article className="service-card" key={title} data-reveal>
+        {services.map(({ title, icon: Icon, category, text, detail, subject }, index) => <article className={`service-card${index === 0 ? ' service-card-featured' : index === 1 ? ' service-card-dark' : index === 5 ? ' service-card-maintenance' : ''}`} key={title} data-reveal>
+          {index === 0 && <div className="service-featured-image"><img src="/images/camera.webp" alt="Câmera de segurança, imagem ilustrativa de equipamento" width="700" height="478" loading="lazy" /></div>}
+          <div className="service-card-content">
           <div className="service-icon"><Icon size={26} strokeWidth={1.5} /></div>
           <span className="service-category">{category}</span><h3>{title}</h3><p>{text}</p>
           <details className="service-details"><summary>Conhecer solução <ChevronDown size={17} /></summary><div><p>{detail}</p><a href={whatsappUrl(subject)} target="_blank" rel="noopener noreferrer">Conversar sobre esta solução<WhatsAppIcon /><span className="sr-only"> (nova aba)</span></a></div></details>
+          </div>
         </article>)}
       </div>
       <div className="services-footnote" data-reveal><SlidersHorizontal size={20} /><p>Não sabe por onde começar? A gente conversa e entende o que você precisa.</p><a href={quoteUrl} target="_blank" rel="noopener noreferrer">Fale com a JDS <span className="sr-only">(WhatsApp, nova aba)</span></a></div>

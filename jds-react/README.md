@@ -6,6 +6,8 @@ Site institucional em **React + TypeScript + Vite**, preparado para publicação
 
 - Apresentação principal, seis soluções, diferenciais, totem JDS, galeria, processo, empresa, região, FAQ e contato.
 - Menu móvel, indicação da seção, serviços expansíveis, apresentação interativa do totem e galeria com navegação por teclado.
+- Hero com câmera 3D real em Three.js + React Three Fiber: a geometria acompanha o mouse, com controles de direção por teclado. Não é apenas inclinação de uma foto.
+- Catálogo em composição bento, destaque visual para CFTV e manutenção, navegação com logo mais legível e nova hierarquia tipográfica.
 - Vídeo original carregado somente quando solicitado; não há reprodução automática.
 - Animações de entrada, movimentos discretos e transparências com desfoque. A preferência do dispositivo por movimento reduzido é respeitada.
 - HTML completo gerado na compilação, depois hidratado pelo React. O conteúdo e os links de contato ficam disponíveis mesmo sem JavaScript.
@@ -96,7 +98,7 @@ Não é possível afirmar que esse repositório seja byte a byte igual ao ZIP an
 
 O totem foi incluído porque há material específico no projeto de origem. Na revisão de 26/11/2026, a apresentação anterior foi substituída por uma visualização ilustrativa baseada nas duas novas referências enviadas pelo responsável: corpo cilíndrico vermelho, branco e azul, quatro câmeras laterais e sinalizador azul no topo. A imagem gerada é identificada como ilustração na seção e na ampliação, nunca como fotografia de instalação. Pontos interativos e seletores compartilham a mesma seleção; a imagem pode ser ampliada sem se misturar à galeria de projetos reais.
 
-As fotos da galeria continuam sendo as dos profissionais presentes no repositório original. A câmera usada no hero continua sendo a do material original. Esta revisão corrige a apresentação do totem, sem executar automaticamente o escopo adicional do documento de referência anexado.
+As fotos da galeria continuam sendo as dos profissionais presentes no repositório original. Na revisão seguinte, a pedido do responsável, o hero ganhou um modelo 3D ilustrativo criado em código e a foto de câmera original passou para o destaque de CFTV no catálogo. O modelo não representa uma especificação ou modelo de equipamento confirmado. O totem de referência foi preservado sem alteração de componentes. Não foram incluídos assistente interno de recomendações, simulação de monitoramento, cadastro ou outras funções de sistema.
 
 A nova arte promocional contém um telefone diferente, `(81) 97913-6654`, além de mensagens de monitoramento 24 horas. Esses textos não foram incorporados ao site: foi preservado o WhatsApp confirmado `(81) 99386-2672`, sem acrescentar alegações de monitoramento, emergência ou atendimento 24 horas. Veja a origem e o prompt em `design/TOTEM-REFERENCIA.md`.
 
@@ -105,6 +107,14 @@ Estão confirmados na fonte o telefone, Instagram, domínio e atendimento em Rec
 Também não foram reutilizadas as alegações de monitoramento/emergência 24 horas, contadores, simulações de câmeras ao vivo ou garantias presentes no layout anterior. Não há preços, depoimentos, avaliações, certificações ou estatísticas inventadas.
 
 ## Fontes de publicação
+
+### Câmera 3D e desempenho
+
+A câmera acompanha o movimento do mouse no desktop e também pode ser girada pelos botões Esquerda, Frente e Direita. O módulo 3D é separado do JavaScript principal e só é carregado em telas a partir de 900 pixels, com ponteiro preciso, movimento permitido e WebGL 2 disponível. No celular, com movimento reduzido, economia de dados ou sem WebGL, fica visível uma imagem WebP de aproximadamente 19 KB, renderizada a partir do mesmo modelo.
+
+A renderização usa `frameloop="demand"`: para quando o modelo chega à posição desejada. Ao sair da área visível, a cena é desmontada. Perda do contexto WebGL retorna à imagem estática. Não há rotação automática contínua nem recursos 3D baixados no fluxo mobile testado.
+
+O build informa um aviso de tamanho para o módulo 3D separado, de aproximadamente 927 KB sem compressão / 246 KB gzip. Ele não faz parte do carregamento mobile e não bloqueia o HTML pré-renderizado. A dependência atual do renderizador também pode emitir um aviso de depreciação de `THREE.Clock`; isso não impede o funcionamento. Veja `design/CAMERA-3D.md`.
 
 No repositório GitHub da JDS, o código React fica em `jds-react/`. A raiz mantém uma cópia do build de produção para continuar compatível com o GitHub Pages já configurado em `main` e `/`, preservando `CNAME`. O README da raiz explica como recompilar e sincronizar futuras alterações. Para o Render usando esse repositório, use **Root Directory: `jds-react`**; no ZIP independente, pode usar o conteúdo da pasta como raiz de um novo repositório.
 
