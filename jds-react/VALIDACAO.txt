@@ -1,0 +1,58 @@
+JDS SEGURANÇA ELETRÔNICA — VERIFICAÇÕES DA ENTREGA
+Data: 26/11/2026 — revisão do totem
+
+BUILD
+- Instalação reproduzível das dependências pelo npm ci: concluída.
+- Verificação TypeScript: aprovada.
+- Compilação de produção: aprovada.
+- HTML completo pré-renderizado: gerado em dist/index.html.
+- Auditoria npm: nenhuma vulnerabilidade conhecida informada na consulta.
+
+NAVEGADOR
+Verificações automatizadas em Google Chrome/Chromium com Playwright:
+- Larguras: 320, 360, 390, 768, 1024, 1440 e 1920 pixels.
+- Nenhum transbordamento horizontal encontrado nessas larguras.
+- Menu responsivo, fechamento por Escape e navegação por seções.
+- Expansão dos serviços e das perguntas frequentes.
+- Seleção de recursos do totem.
+- Pontos interativos sincronizados com os seletores, inclusive por teclado.
+- Ampliação do totem separada da galeria de instalações reais.
+- Imagem ilustrativa baseada nas referências vermelha, branca e azul.
+- Sinalizador, câmeras e identidade visíveis, sem acrescentar componentes.
+- Galeria, troca por teclado, fechamento e retorno do foco.
+- Vídeo abre sob demanda e não é baixado na visita inicial.
+- Movimento reduzido e efeito discreto de perspectiva no desktop.
+- Dezessete links de contato com WhatsApp e mensagem preenchida.
+- Âncoras internas e imagens sem referências quebradas.
+- Nenhum erro de execução ou resposta HTTP de erro nas visitas testadas.
+- Conteúdo institucional e CTAs presentes com JavaScript desativado.
+
+ACESSIBILIDADE AUTOMATIZADA
+axe-core: nenhuma violação detectada nas regras WCAG 2 A/AA e 2.1 A/AA
+consultadas em desktop, mobile e com o menu mobile aberto.
+Inclui link para pular navegação, foco visível, diálogos nativos, nomes
+acessíveis e respeito à preferência por movimento reduzido.
+Verificações automáticas não substituem auditoria manual completa,
+testes com leitores de tela ou avaliação com usuários.
+
+LIGHTHOUSE — SIMULAÇÃO MOBILE LOCAL
+- Desempenho: 98/100
+- Acessibilidade: 100/100
+- Boas práticas: 100/100
+- SEO: 100/100
+- Largest Contentful Paint: aproximadamente 1,9 segundo.
+- Cumulative Layout Shift: 0.
+
+Medições feitas no build de produção servido localmente. Pontuações
+podem variar conforme dispositivo, rede, versão do navegador e hospedagem.
+Não são uma promessa de resultado em produção nem de posição no Google.
+
+LIMITES
+- Não foi feito deploy na conta Render nem mudança de DNS.
+- WhatsApp e Instagram foram conferidos como destinos dos links;
+  não foi enviada mensagem ou realizada solicitação em nome do visitante.
+- Não foram usados aparelhos físicos nem navegadores Safari/iOS reais.
+- A disponibilidade comercial de horários, cobertura e serviços deve
+  ser confirmada diretamente com a equipe JDS.
+- O ZIP antigo não estava acessível. Foi usado o repositório público
+  original indicado no README, sem afirmar equivalência exata com o ZIP.
