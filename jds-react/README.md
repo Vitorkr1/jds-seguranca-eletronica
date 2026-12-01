@@ -21,7 +21,7 @@ O build gera `dist/` e pré-renderiza o conteúdo, inclusive as perguntas freque
 - `src/data/content.ts`: títulos, textos institucionais, etapas, perguntas e respostas e opções do configurador.
 - `src/data/services.ts`: lista de soluções, descrições, imagens e temas das mensagens.
 - `src/data/gallery.ts`: imagens reais, categorias e legendas. Ao fornecer um par real `before` e `after` no mesmo projeto, o comparador aparece automaticamente na ampliação.
-- `src/data/testimonials.ts` e `src/data/partners.ts`: modelos com `[SUBSTITUIR]`. Preencha somente com dados autorizados e ative as flags correspondentes em `src/config.ts`.
+- `src/data/testimonials.ts`: depoimentos opcionais com `[SUBSTITUIR]`. Preencha somente com dados autorizados. `src/data/partners.ts` contém as marcas exibidas; as seções podem ser ativadas ou ocultadas em `src/config.ts`.
 - `src/sections/` e `src/components/`: organização visual e interações; `src/styles/main.css` contém o desenho visual.
 
 Os botões abrem o WhatsApp com mensagem contextualizada terminando em “Meu imóvel fica em: ”. O configurador gera recomendações gerais e encaminha escolhas para o WhatsApp; o formulário final abre a conversa. Nenhum dos dois salva dados ou calcula orçamento.
@@ -40,9 +40,9 @@ ffmpeg -sseof -0.1 -i original.mp4 -frames:v 1 poster-jds.webp
 
 Confira duração, peso e enquadramento após exportar. O material original enviado tem 1,28 MB no MP4 de desktop, 0,79 MB no WebM e 0,12 MB no MP4 de celular. Os três arquivos inspecionados não contêm faixa de áudio e têm duração de 5,5 segundos.
 
-## Câmera interativa e galeria
+## Marcas e galeria
 
-A seção de câmera usa a fotografia real `public/images/camera.webp`, recortada por CSS e movimentada com o ponteiro em `src/components/CameraSpotlight.tsx`. Para trocar a câmera, substitua a fotografia e ajuste as proporções e o recorte em `src/styles/main.css`. A animação é reduzida quando o visitante prefere menos movimento.
+As marcas Intelbras e Hikvision ficam em `src/data/partners.ts`, com imagens oficiais locais em `public/images/`. A seção pode ser ocultada com `showPartners` em `src/config.ts`.
 
 Os filtros da galeria são gerados a partir do campo `category` em `src/data/gallery.ts`. Adicione somente fotos reais autorizadas; categorias iguais aparecem juntas. A visualização ampliada acompanha o filtro escolhido.
 

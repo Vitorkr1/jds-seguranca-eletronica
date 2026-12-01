@@ -7,7 +7,7 @@ export const config = {
   website: 'https://jdseguranca.online',
   cta: { quote: 'Solicitar orçamento', solutions: 'Explorar soluções', contact: 'Contato direto com a JDS.' },
   showTestimonials: false,
-  showPartners: false,
+  showPartners: true,
 };
 
 export function whatsappMessageUrl(message: string) {
