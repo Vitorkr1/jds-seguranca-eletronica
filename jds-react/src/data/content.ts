@@ -29,6 +29,7 @@ export const faqs = [
   { question: 'Qual solução é indicada para meu imóvel?', answer: 'A indicação depende dos acessos, das áreas e da rotina do espaço. A equipe conversa com você para entender a necessidade.' },
   { question: 'Como são definidos o valor e o prazo?', answer: 'O orçamento e o prazo são informados pela equipe após avaliar o local, os equipamentos e o serviço necessário.' },
 ];
+export const serviceAreas = ['Recife', 'Ipojuca', 'Nossa Senhora do Ó', 'Porto de Galinhas', 'Suape', 'Camaragibe'];
 export const propertyTypes = ['Casa ou apartamento', 'Comércio', 'Condomínio', 'Empresa ou área externa'];
 export const protectionOptions = [
   { name: 'Acompanhar ambientes', recommendation: 'Câmeras e CFTV' },

@@ -40,6 +40,12 @@ ffmpeg -sseof -0.1 -i original.mp4 -frames:v 1 poster-jds.webp
 
 Confira duração, peso e enquadramento após exportar. O material original enviado tem 1,28 MB no MP4 de desktop, 0,79 MB no WebM e 0,12 MB no MP4 de celular. Os três arquivos inspecionados não contêm faixa de áudio e têm duração de 5,5 segundos.
 
+## Câmera interativa e galeria
+
+A seção de câmera usa a fotografia real `public/images/camera.webp`, recortada por CSS e movimentada com o ponteiro em `src/components/CameraSpotlight.tsx`. Para trocar a câmera, substitua a fotografia e ajuste as proporções e o recorte em `src/styles/main.css`. A animação é reduzida quando o visitante prefere menos movimento.
+
+Os filtros da galeria são gerados a partir do campo `category` em `src/data/gallery.ts`. Adicione somente fotos reais autorizadas; categorias iguais aparecem juntas. A visualização ampliada acompanha o filtro escolhido.
+
 ## Totem
 
 O modelo anterior do totem foi restaurado em `src/components/Totem.tsx`: imagem ilustrativa baseada nas referências da JDS, com pontos interativos, seleção por teclado e visualização ampliada. A instalação e a configuração são avaliadas pela JDS.

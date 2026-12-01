@@ -139,3 +139,47 @@
  .service-thumbnail{width:92px;height:68px}
 }
 @media(max-width:370px){.service-row>button{grid-template-columns:minmax(0,1fr) 75px 34px}.service-thumbnail{width:75px;height:58px}}
+
+/* Uma fotografia real de produto responde suavemente ao movimento do mouse. */
+.camera-feature{position:relative;overflow:hidden;background:#0b2038;color:#fff}
+.camera-feature-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:9%;align-items:center}
+.camera-feature h2{max-width:600px;font-size:clamp(3.1rem,5.2vw,5.8rem)}
+.camera-feature h2 em{color:#a8c6eb}
+.camera-feature-copy>p{max-width:410px;margin:28px 0 30px;color:#d0ddea;font-size:1rem}
+.camera-feature-stage{min-width:0;perspective:1100px}
+.camera-feature-frame{position:relative;overflow:hidden;border:1px solid #ffffff5c;background:#132b45;aspect-ratio:700/478}
+.camera-feature-frame:before,.camera-feature-frame:after{content:'';position:absolute;z-index:2;width:25px;height:25px;border-color:#ffffffe0;pointer-events:none}
+.camera-feature-frame:before{left:16px;top:16px;border-left:1px solid;border-top:1px solid}
+.camera-feature-frame:after{right:16px;bottom:16px;border-right:1px solid;border-bottom:1px solid}
+.camera-feature-frame img{width:100%;height:100%;object-fit:cover;transform:perspective(1000px) rotateX(var(--camera-x,0deg)) rotateY(var(--camera-y,0deg)) scale(1.07);transition:transform .4s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.camera-feature-meta{display:flex;justify-content:space-between;gap:16px;padding-top:17px;color:#c4d7ec;font-size:.7rem;letter-spacing:.1em;font-weight:800}
+.camera-touch-hint{display:none}
+.gallery-filters{display:flex;flex-wrap:wrap;gap:9px;margin:-30px 0 28px}
+.gallery-filters button{min-height:42px;padding:10px 14px;background:transparent;border:1px solid #aab9c7;color:#28435c;font-size:.72rem;font-weight:800;letter-spacing:.04em;transition:background .25s,color .25s,border-color .25s}
+.gallery-filters button:hover,.gallery-filters button[aria-pressed=true]{background:#0b2038;color:#fff;border-color:#0b2038}
+.gallery-grid.gallery-single{display:block;max-width:770px}
+.gallery-single .gallery-item,.gallery-single .gallery-item:first-child{width:100%;height:min(55vw,490px);min-height:280px}
+.totem-detail-content{animation:totem-detail-enter .4s cubic-bezier(.16,1,.3,1)}
+.totem-hotspot[aria-pressed=true]:after{content:'';position:absolute;inset:-6px;border:1px solid #dceeffa6;border-radius:50%;animation:totem-ring 2.4s ease-out infinite}
+@keyframes totem-detail-enter{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
+@keyframes totem-ring{0%,100%{opacity:.65;transform:scale(1)}50%{opacity:.2;transform:scale(1.12)}}
+@media(max-width:1000px){.camera-feature-grid{gap:6%}}
+@media(max-width:700px){
+ .camera-feature-grid{grid-template-columns:1fr;gap:42px}
+ .camera-feature h2{font-size:clamp(2.8rem,10vw,4.4rem)}
+ .camera-feature-copy>p{margin:22px 0 25px}
+ .camera-feature-frame img{transform:scale(1.04)}
+ .camera-pointer-hint{display:none}.camera-touch-hint{display:block}
+ .gallery-filters{margin:-15px 0 24px;gap:7px}
+ .gallery-filters button{font-size:.68rem;padding:9px 11px}
+ .gallery-single .gallery-item,.gallery-single .gallery-item:first-child{height:330px;min-height:0}
+}
+@media(hover:none) and (prefers-reduced-motion:no-preference){.camera-feature-frame img{animation:camera-idle 9s ease-in-out infinite alternate}}
+@keyframes camera-idle{from{transform:scale(1.04) translateX(-.5%)}to{transform:scale(1.07) translateX(.5%)}}
+@media(prefers-reduced-motion:reduce){.camera-feature-frame img{transform:none;animation:none}.totem-hotspot[aria-pressed=true]:after,.totem-detail-content{animation:none}}
+/* O recorte usa os pixels da fotografia original; só o equipamento se move. */
+.camera-feature-frame{background:radial-gradient(ellipse at 50% 52%,#2c5071 0%,#193853 42%,#112a43 85%)}
+.camera-feature-frame img{clip-path:polygon(0.57% 34.31%,0.74% 30.52%,1.24% 26.81%,2.07% 23.25%,3.20% 19.90%,4.62% 16.83%,6.29% 14.10%,8.19% 11.76%,10.28% 9.87%,12.52% 8.44%,14.86% 7.53%,17.25% 7.13%,19.66% 7.26%,22.04% 7.92%,24.33% 9.09%,26.50% 10.76%,28.50% 12.88%,30.29% 15.42%,31.84% 18.32%,33.12% 21.54%,34.10% 25.01%,35.14% 23.64%,37.14% 23.43%,40.00% 23.43%,42.86% 23.85%,45.71% 24.69%,48.57% 25.94%,51.43% 26.99%,54.29% 28.24%,57.14% 29.29%,60.14% 30.33%,62.86% 31.17%,65.43% 32.64%,67.71% 34.94%,69.71% 37.87%,71.29% 41.21%,72.29% 44.98%,72.86% 48.95%,73.00% 53.14%,72.86% 57.53%,72.43% 61.92%,71.57% 65.90%,70.43% 69.46%,68.86% 73.01%,66.71% 76.36%,64.14% 78.87%,61.29% 80.75%,58.71% 81.59%,55.86% 81.38%,52.86% 80.54%,50.00% 79.50%,47.14% 78.03%,44.29% 76.57%,41.43% 75.10%,38.57% 73.64%,35.71% 72.38%,32.86% 70.92%,30.00% 69.25%,27.43% 67.36%,25.57% 64.64%,24.29% 61.09%,23.77% 59.87%,21.45% 60.91%,19.06% 61.44%,16.65% 61.44%,14.26% 60.91%,11.95% 59.87%,9.74% 58.32%,7.70% 56.31%,5.85% 53.87%,4.24% 51.05%,2.89% 47.91%,1.83% 44.50%,1.08% 40.89%,0.67% 37.15%);transform:perspective(1000px) rotateX(var(--camera-x,0deg)) rotateY(var(--camera-y,0deg)) scale(1);filter:drop-shadow(0 18px 20px #0007)}
+@media(hover:none) and (prefers-reduced-motion:no-preference){.camera-feature-frame img{animation:camera-idle-real 9s ease-in-out infinite alternate}}
+@keyframes camera-idle-real{from{transform:scale(.98) translateX(-.5%)}to{transform:scale(1.01) translateX(.5%)}}
+@media(prefers-reduced-motion:reduce){.camera-feature-frame img{transform:none;animation:none}}

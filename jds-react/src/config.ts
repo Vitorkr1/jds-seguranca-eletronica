@@ -10,6 +10,10 @@ export const config = {
   showPartners: false,
 };
 
+export function whatsappMessageUrl(message: string) {
+  return `https://wa.me/${config.whatsapp}?text=${encodeURIComponent(message)}`;
+}
+
 export function whatsappUrl(subject = 'segurança eletrônica') {
-  return `https://wa.me/${config.whatsapp}?text=${encodeURIComponent(`Olá, JDS! Gostaria de conversar sobre ${subject}. Meu imóvel fica em: `)}`;
+  return whatsappMessageUrl(`Olá, JDS! Gostaria de conversar sobre ${subject}. Meu imóvel fica em: `);
 }
