@@ -28,7 +28,7 @@ Os botões abrem o WhatsApp com mensagem contextualizada terminando em “Meu im
 
 ## Vídeo principal
 
-Os arquivos estão em `public/videos/`: `hero.webm`, `hero.mp4`, `hero-mobile.mp4` e `poster.webp`. Substitua os quatro arquivos mantendo os nomes ou atualize os caminhos em `src/components/Hero.tsx`. O vídeo toca uma vez, sem som e sem loop; o último quadro permanece na tela. O visitante pode pausar e usar **Rever vídeo** para assisti-lo novamente. Se o navegador bloquear a reprodução automática, o controle permite iniciar manualmente. A cena é identificada como ilustrativa, pois foi gerada por IA. O poster é exibido quando o vídeo falha, quando o movimento reduzido está ativo ou quando o JavaScript está desativado. A galeria usa imagens reais do projeto anterior.
+Os arquivos estão em `public/videos/`: `hero.webm`, `hero.mp4`, `hero-mobile.mp4` e `poster.webp`. Substitua os quatro arquivos mantendo os nomes ou atualize os caminhos em `src/components/Hero.tsx`. O vídeo toca continuamente em loop, sem som. O visitante pode pausar e retomar pelo controle visível. Se o navegador bloquear a reprodução automática, o controle permite iniciar manualmente. A cena é identificada como ilustrativa, pois foi gerada por IA. O poster é exibido quando o vídeo falha, quando o movimento reduzido está ativo ou quando o JavaScript está desativado. A galeria usa imagens reais do projeto anterior.
 
 Exemplo de otimização com ffmpeg instalado separadamente:
 
@@ -43,7 +43,16 @@ Confira duração, peso e enquadramento após exportar. O material original envi
 
 ## Totem
 
-O modelo 3D é uma visualização procedural ilustrativa, construída no projeto em `src/components/Totem3D.tsx`. O módulo é carregado sob demanda em desktops compatíveis. Controles e pontos interativos mostram detalhes das câmeras, sinalização e estrutura. Em dispositivos móveis, com movimento reduzido ou sem WebGL, é usada a imagem estática ilustrativa. A instalação e a configuração são avaliadas pela JDS.
+O modelo anterior do totem foi restaurado em `src/components/Totem.tsx`: imagem ilustrativa baseada nas referências da JDS, com pontos interativos, seleção por teclado e visualização ampliada. A instalação e a configuração são avaliadas pela JDS.
+
+## Fontes das imagens de serviços
+
+As imagens de câmeras e manutenção já estavam no projeto da JDS. A foto de manutenção é do acervo da empresa; as demais fotos de serviços são ilustrativas e não representam instalações da JDS. As novas fotos são arquivos locais otimizados, disponíveis sob a [licença Pexels](https://www.pexels.com/license/):
+
+- Alarmes: [Brett Sayles / Pexels](https://www.pexels.com/photo/black-combination-alarm-system-1990764/).
+- Concertina: [David Levinson / Pexels](https://www.pexels.com/photo/close-up-shot-of-barbed-wires-14439232/).
+- Controle de acesso: [Kampus Production / Pexels](https://www.pexels.com/photo/a-person-using-a-gate-keypad-6682880/).
+- Portões e interfones: [Bingqian Li / Pexels](https://www.pexels.com/photo/security-gate-with-no-pedestrian-sign-and-intercom-32574417/).
 
 ## Publicar
 
@@ -53,4 +62,4 @@ O modelo 3D é uma visualização procedural ilustrativa, construída no projeto
 
 ## Acessibilidade e desempenho
 
-O site oferece navegação por teclado, links externos identificados, movimento reduzido, conteúdo pré-renderizado e imagens com dimensões. Vídeo e galeria possuem descrições apropriadas. O módulo 3D e as bibliotecas de rolagem são separados do código principal; o 3D não é carregado no celular. A verificação automatizada não substitui avaliação com leitores de tela e aparelhos físicos.
+O site oferece navegação por teclado, links externos identificados, movimento reduzido, conteúdo pré-renderizado e imagens com dimensões. Vídeo e galeria possuem descrições apropriadas. As bibliotecas de rolagem são separadas do código principal. A verificação automatizada não substitui avaliação com leitores de tela e aparelhos físicos.

@@ -13,7 +13,7 @@ O site não contém backend, login, CRM ou orçamento financeiro interno. Os CTA
 
 ## Abertura e produto
 
-A abertura usa o vídeo ilustrativo enviado, em reprodução única, com controles de pausa e replay. A logo é um elemento separado. A galeria apresenta apenas fotos reais. O Totem JDS tem uma representação 3D ilustrativa carregada sob demanda e alternativa estática para celular e movimento reduzido.
+A abertura usa o vídeo ilustrativo enviado, em reprodução contínua e com controle de pausa. A logo é um elemento separado. A galeria apresenta apenas fotos reais. A seção do Totem JDS usa novamente a visualização ilustrativa anterior, com pontos interativos e ampliação.
 
 ## Desenvolvimento
 
