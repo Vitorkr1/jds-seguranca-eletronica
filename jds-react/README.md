@@ -42,7 +42,7 @@ Confira duração, peso e enquadramento após exportar. O material original envi
 
 ## Marcas e galeria
 
-As marcas Intelbras e Hikvision ficam em `src/data/partners.ts`, com imagens oficiais locais em `public/images/`. A seção pode ser ocultada com `showPartners` em `src/config.ts`.
+As marcas Intelbras, Hikvision, TWG, PPA e AGL ficam em `src/data/partners.ts`, com imagens oficiais locais em `public/images/`. A seção pode ser ocultada com `showPartners` em `src/config.ts`.
 
 Os filtros da galeria são gerados a partir do campo `category` em `src/data/gallery.ts`. Adicione somente fotos reais autorizadas; categorias iguais aparecem juntas. A visualização ampliada acompanha o filtro escolhido.
 
