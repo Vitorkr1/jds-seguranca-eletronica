@@ -28,15 +28,14 @@ Os botões abrem o WhatsApp com mensagem contextualizada terminando em “Meu im
 
 ## Vídeo principal
 
-Os arquivos estão em `public/videos/`: `hero.webm`, `hero.mp4`, `hero-mobile.mp4` e `poster.webp`. Substitua os quatro arquivos mantendo os nomes ou atualize os caminhos em `src/components/Hero.tsx`. O vídeo toca continuamente em loop, sem som. O visitante pode pausar e retomar pelo controle visível. Se o navegador bloquear a reprodução automática, o controle permite iniciar manualmente. A cena é identificada como ilustrativa, pois foi gerada por IA. O poster é exibido quando o vídeo falha, quando o movimento reduzido está ativo ou quando o JavaScript está desativado. A galeria usa imagens reais do projeto anterior.
+Os arquivos estão em `public/videos/`: `hero-jds.mp4`, `hero-jds-mobile.mp4` e `poster-jds.webp`. Substitua os três arquivos mantendo os nomes ou atualize os caminhos em `src/components/Hero.tsx`. O vídeo toca continuamente em loop, sem som. O visitante pode pausar e retomar pelo controle visível. Se o navegador bloquear a reprodução automática, o controle permite iniciar manualmente. A cena de abertura foi gerada por IA e a logo é aplicada separadamente no site. O poster é exibido quando o vídeo falha, quando o movimento reduzido está ativo ou quando o JavaScript está desativado. A galeria usa imagens reais do projeto anterior.
 
 Exemplo de otimização com ffmpeg instalado separadamente:
 
 ```bash
-ffmpeg -i original.mp4 -an -vf 'scale=1280:-2' -c:v libx264 -crf 27 -preset slow -movflags +faststart hero.mp4
-ffmpeg -i original.mp4 -an -vf 'scale=720:-2' -c:v libx264 -crf 30 -preset slow -movflags +faststart hero-mobile.mp4
-ffmpeg -i original.mp4 -an -vf 'scale=1280:-2' -c:v libvpx-vp9 -crf 33 -b:v 0 hero.webm
-ffmpeg -sseof -0.1 -i original.mp4 -frames:v 1 poster.webp
+ffmpeg -i original.mp4 -an -vf 'scale=1280:-2' -c:v libx264 -crf 27 -preset slow -movflags +faststart hero-jds.mp4
+ffmpeg -i original.mp4 -an -vf 'scale=720:-2' -c:v libx264 -crf 30 -preset slow -movflags +faststart hero-jds-mobile.mp4
+ffmpeg -sseof -0.1 -i original.mp4 -frames:v 1 poster-jds.webp
 ```
 
 Confira duração, peso e enquadramento após exportar. O material original enviado tem 1,28 MB no MP4 de desktop, 0,79 MB no WebM e 0,12 MB no MP4 de celular. Os três arquivos inspecionados não contêm faixa de áudio e têm duração de 5,5 segundos.

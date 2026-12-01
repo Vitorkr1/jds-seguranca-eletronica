@@ -110,3 +110,10 @@
   .hero-buttons .btn{gap:8px;padding-inline:10px;font-size:.76rem}
 }
 @media(max-width:370px){.hero-content{padding-top:180px}}
+
+/* Assinatura da marca aparece junto ao gesto do técnico. */
+.hero-media>video{filter:saturate(.86) brightness(1.16) contrast(1.02)}
+.hero-signature{position:absolute;z-index:2;right:8%;bottom:17%;width:clamp(140px,14vw,205px);padding:10px 13px;background:#f4f8f5ed;border:1px solid #ffffffb3;border-radius:3px;box-shadow:0 8px 28px #07182c45;opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease;pointer-events:none}
+.hero-signature.visible{opacity:1;transform:translateY(0)}
+.hero-signature img{width:100%;height:auto}
+@media(max-width:700px){.hero-signature{right:8%;top:31%;bottom:auto;width:105px;padding:6px 8px}}
