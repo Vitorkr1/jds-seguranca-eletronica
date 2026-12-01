@@ -1,18 +1,15 @@
-export const company = {
+export const config = {
   name: 'JDS Segurança Eletrônica',
-  phone: '+55 81 99386-2672',
-  phoneDisplay: '(81) 99386-2672',
-  website: 'https://jdseguranca.online',
+  whatsapp: '5581993862672',
+  phone: '(81) 99386-2672',
   instagram: 'https://www.instagram.com/jds.sistemas/',
   instagramHandle: '@jds.sistemas',
-  areas: ['Recife', 'Ipojuca', 'Região Metropolitana'],
+  website: 'https://jdseguranca.online',
+  cta: { quote: 'Solicitar orçamento', solutions: 'Explorar soluções', contact: 'Contato direto com a JDS.' },
+  showTestimonials: false,
+  showPartners: false,
 };
 
-export function whatsappUrl(subject?: string) {
-  const message = subject
-    ? `Olá, JDS! Gostaria de solicitar um orçamento para ${subject}. Meu imóvel fica em: `
-    : 'Olá, JDS! Vim pelo site e gostaria de solicitar um orçamento para segurança eletrônica. Meu imóvel fica em: ';
-  return `https://wa.me/5581993862672?text=${encodeURIComponent(message)}`;
+export function whatsappUrl(subject = 'segurança eletrônica') {
+  return `https://wa.me/${config.whatsapp}?text=${encodeURIComponent(`Olá, JDS! Gostaria de conversar sobre ${subject}. Meu imóvel fica em: `)}`;
 }
-
-export const quoteUrl = whatsappUrl();

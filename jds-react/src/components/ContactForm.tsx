@@ -1,0 +1,8 @@
+import { useState } from 'react';
+import { propertyTypes } from '../data/content';
+import { services } from '../data/services';
+import { whatsappUrl } from '../config';
+export function ContactForm(){const [name,setName]=useState('');const [property,setProperty]=useState('');const [city,setCity]=useState('');const [service,setService]=useState('');
+ function send(event:React.FormEvent<HTMLFormElement>){event.preventDefault();const subject=`${service}. Meu nome é ${name}; meu espaço é ${property} e fica em ${city}`;window.open(whatsappUrl(subject),'_blank','noopener,noreferrer');}
+ return <form className="contact-form" onSubmit={send}><label>Seu nome<input required value={name} onChange={event=>setName(event.target.value)} autoComplete="name" placeholder="Como podemos chamar você?"/></label><label>Tipo de imóvel<select required value={property} onChange={event=>setProperty(event.target.value)}><option value="">Selecione</option>{propertyTypes.map(item=><option key={item}>{item}</option>)}</select></label><label>Bairro / cidade<input required value={city} onChange={event=>setCity(event.target.value)} autoComplete="address-level2" placeholder="Onde fica o imóvel?"/></label><label>Serviço<select required value={service} onChange={event=>setService(event.target.value)}><option value="">Selecione</option>{services.map(item=><option key={item.name}>{item.name}</option>)}<option>Totem de Segurança JDS</option><option>Preciso de orientação</option></select></label><button className="btn red" type="submit">Abrir conversa no WhatsApp ↗<span className="sr-only"> (abre em nova aba)</span></button></form>;
+}

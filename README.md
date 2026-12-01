@@ -1,6 +1,6 @@
-# JDS Segurança Eletrônica — React
+# JDS Segurança Eletrônica — Site editorial
 
-Site institucional da JDS, com código-fonte React + TypeScript + Vite e build estático compatível com a configuração existente do GitHub Pages.
+Site institucional da JDS em React 18 + TypeScript + Vite. A raiz contém o build estático compatível com o GitHub Pages existente; o projeto completo e suas instruções ficam em `jds-react/`.
 
 ## Organização
 
@@ -11,11 +11,9 @@ Site institucional da JDS, com código-fonte React + TypeScript + Vite e build e
 
 O site não contém backend, login, CRM ou orçamento financeiro interno. Os CTAs abrem o WhatsApp confirmado `(81) 99386-2672`.
 
-## Hero com câmera 3D
+## Abertura e produto
 
-A abertura tem uma câmera tridimensional real, renderizada com Three.js e React Three Fiber. No computador, a geometria acompanha o mouse e também responde aos controles Esquerda, Frente e Direita. O modelo é identificado como ilustrativo, sem representar especificações de um equipamento exato.
-
-No celular, em modo de movimento reduzido ou sem WebGL 2, uma imagem leve do próprio modelo substitui a cena. O módulo 3D só é baixado nos dispositivos compatíveis; a renderização para em repouso e a cena é desmontada fora da tela. O catálogo usa uma nova composição bento, com destaque visual para CFTV e manutenção. Documentação em `jds-react/design/CAMERA-3D.md`.
+A abertura usa o vídeo ilustrativo enviado, em reprodução única, com controles de pausa e replay. A logo é um elemento separado. A galeria apresenta apenas fotos reais. O Totem JDS tem uma representação 3D ilustrativa carregada sob demanda e alternativa estática para celular e movimento reduzido.
 
 ## Desenvolvimento
 
