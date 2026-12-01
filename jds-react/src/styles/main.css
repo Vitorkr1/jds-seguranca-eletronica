@@ -183,3 +183,5 @@
 @media(hover:none) and (prefers-reduced-motion:no-preference){.camera-feature-frame img{animation:camera-idle-real 9s ease-in-out infinite alternate}}
 @keyframes camera-idle-real{from{transform:scale(.98) translateX(-.5%)}to{transform:scale(1.01) translateX(.5%)}}
 @media(prefers-reduced-motion:reduce){.camera-feature-frame img{transform:none;animation:none}}
+/* Em telefones, a assinatura animada do vídeo fica oculta. */
+@media (max-width:700px), (hover:none) and (pointer:coarse) and (max-width:950px){.hero-signature{display:none}}
